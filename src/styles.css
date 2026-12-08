@@ -1,0 +1,174 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-plum: var(--plum);
+  --color-indigo-deep: var(--indigo-deep);
+  --color-like: var(--like);
+  --color-dislike: var(--dislike);
+  --color-passport-navy: var(--passport-navy);
+  --color-passport-burgundy: var(--passport-burgundy);
+  --color-visa-ink: var(--visa-ink);
+  --color-flight: var(--flight);
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(0.13 0.016 167);
+  --foreground: oklch(0.96 0.014 88);
+  --card: oklch(0.18 0.021 165 / 0.86);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.19 0.025 165);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.84 0.12 88);
+  --primary-foreground: oklch(0.16 0.02 165);
+  --secondary: oklch(0.25 0.063 252);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.027 165);
+  --muted-foreground: oklch(0.77 0.023 140);
+  --accent: oklch(0.3 0.07 355);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.65 0.2 20);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.84 0.08 88 / 0.18);
+  --input: oklch(0.84 0.08 88 / 0.23);
+  --ring: var(--primary);
+  --plum: oklch(0.28 0.1 330);
+  --indigo-deep: oklch(0.22 0.09 280);
+  --like: oklch(0.8 0.16 155);
+  --dislike: oklch(0.74 0.17 0);
+  --passport-navy: oklch(0.25 0.065 252);
+  --passport-burgundy: oklch(0.3 0.095 5);
+  --visa-ink: oklch(0.81 0.1 164);
+  --flight: oklch(0.8 0.065 245);
+  --gradient-theatre:
+    linear-gradient(125deg, color-mix(in oklab, var(--passport-burgundy) 35%, transparent), transparent 40%, color-mix(in oklab, var(--passport-navy) 28%, transparent)), var(--background);
+  --gradient-gold: linear-gradient(135deg, oklch(0.9 0.1 90), oklch(0.76 0.13 78));
+  --gradient-hero-shade: radial-gradient(ellipse at center, color-mix(in oklab, var(--background) 76%, transparent) 0%, var(--background) 86%);
+  --gradient-leader: radial-gradient(circle, oklch(0.32 0.025 88), oklch(0.09 0.012 165) 75%);
+  --leader-sweep-ink: oklch(1 0 0 / 0.22);
+  --shadow-glow: 0 20px 60px -15px oklch(0.82 0.12 88 / 0.3);
+  --shadow-poster: 0 30px 60px -20px oklch(0 0 0 / 0.8);
+  --shadow-curtain: inset -20px 0 40px oklch(0 0 0 / 0.6);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--gradient-theatre);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+@utility font-display { font-family: var(--font-display); }
+@utility bg-gold { background-image: var(--gradient-gold); }
+@utility text-gold {
+  background-image: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+@utility shadow-poster { box-shadow: var(--shadow-poster); }
+@utility hero-shade { background: var(--gradient-hero-shade); }
+@utility glass {
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+}
+@utility marquee-up { animation: marquee-up 60s linear infinite; }
+@utility marquee-down { animation: marquee-down 60s linear infinite; }
+
+@keyframes marquee-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes marquee-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+
+@utility marquee-left { animation: marquee-x 70s linear infinite; }
+@utility marquee-right { animation: marquee-x 70s linear infinite reverse; }
+@keyframes marquee-x { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.marquee-strip { background: color-mix(in oklab, var(--primary) 6%, transparent); }
+
+.leader { background: var(--gradient-leader); }
+.leader-sweep {
+  animation: sweep 1s linear forwards;
+}
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.leader-sweep { background: conic-gradient(var(--leader-sweep-ink) var(--a), transparent var(--a)); }
+@keyframes sweep { to { --a: 360deg; } }
+
+.film-grain {
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.4s steps(3) infinite;
+}
+@keyframes grain { 0% { transform: translate(0,0); } 33% { transform: translate(-2%,1%); } 66% { transform: translate(1%,-2%); } }
+
+.fly-poster { left: -15%; animation: fly linear infinite; }
+@keyframes fly {
+  from { transform: translateX(0) rotate(var(--rot)); }
+  to { transform: translateX(130vw) rotate(calc(var(--rot) * -1)); }
+}
+
+.prop { opacity: 0.16; filter: grayscale(0.6) sepia(0.5); animation: bob 7s ease-in-out infinite; pointer-events: auto; transition: opacity .3s, filter .3s; }
+.prop:hover { opacity: 0.8; filter: none; }
+@keyframes bob { 50% { transform: translateY(-14px) rotate(6deg); } }
+
+.clapper-stripes { background: repeating-linear-gradient(-45deg, var(--foreground) 0 8px, var(--background) 8px 16px); }
+
+.curtain-l, .curtain-r {
+  position: absolute; top: 0; bottom: 0; width: 7vw; z-index: -5;
+  background: repeating-linear-gradient(90deg, var(--passport-burgundy), color-mix(in oklab, var(--passport-burgundy) 80%, var(--foreground)) 2vw, var(--passport-burgundy) 3.5vw);
+  box-shadow: var(--shadow-curtain);
+}
+.curtain-l { left: 0; }
+.curtain-r { right: 0; transform: scaleX(-1); background: repeating-linear-gradient(90deg, var(--passport-navy), color-mix(in oklab, var(--passport-navy) 80%, var(--foreground)) 2vw, var(--passport-navy) 3.5vw); }
+
+.visa-stamp { border-style: dashed; }
+.visa-stamp[aria-pressed="true"] { transform: rotate(-2deg); }
+.collection-flight { border-top: 1px dashed color-mix(in oklab, var(--flight) 45%, transparent); }
+.collection-flight svg { animation: plane-glide 6s ease-in-out infinite; }
+@keyframes plane-glide { 50% { transform: translateX(12px) rotate(-8deg); } }
+
+body * { letter-spacing: 0; }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
